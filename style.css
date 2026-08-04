@@ -163,9 +163,9 @@ body {
     "nada5 imgpk imgpk stats stats nada0 moves moves moves moves"
     "nada5 imgpk imgpk stats stats nada0 moves moves moves moves"
     "nada5 imgpk imgpk stats stats nada0 nada4 nada4 nada4 nada2"
-    "nada5 meta meta meta nada3 nada3 nada4 nada4 nada4 nada2"
-    "nada5 nombr nombr nada9 nada3 nada3 nada4 nada4 nada4 nada2"
-    "nada5 nombr nombr nada9 nada3 nada3 habil habil habil nada2"
+    "nada5 nada6 nada6 nada6 nada3 nada3 nada4 nada4 nada4 nada2"
+    "nada5 nombr nombr nombr nada3 nada3 nada4 nada4 nada4 nada2"
+    "nada5 nombr nombr nombr nada3 nada3 habil habil habil nada2"
     "nada5 nada8 nada8 nada8 nada3 nada3 nada7 nada7 nada7 nada2";
 }
 
@@ -206,44 +206,50 @@ body {
   grid-area: nombr;
   color: white;
   display: flex;
-  align-items: center;
-  flex-direction: row;
-  column-gap: 0.75vw;
-  padding: 2.5vh 0 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 1vh 0 0.4vh;
   margin-left: -0.3vw;
 }
 
+.nombreMain {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  column-gap: 0.75vw;
+}
+
 .nombre h2 {
-  font-size: clamp(0.95rem, 1.4vw, 1.25rem);
+  font-size: clamp(0.7rem, 1.1vw, 0.95rem);
   font-family: var(--font-display);
   line-height: 1.3;
 }
 
-.nombre p {
-  font-size: 1.25rem;
+.nombreMain p {
+  font-size: 1.1rem;
   font-weight: 800;
   margin-left: 0.3vw;
 }
 
 .meta {
-  grid-area: meta;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  padding: 0.2rem 0 0 0.4vw;
+  gap: 0.3rem;
+  padding-left: 0.3vw;
 }
 
 .types {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.3rem;
 }
 
 .typeBadge {
   display: inline-block;
-  padding: 0.18rem 0.55rem;
+  padding: 0.12rem 0.45rem;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.03em;
   color: #111;
@@ -254,8 +260,8 @@ body {
 .measures {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  font-size: 0.8rem;
+  gap: 0.65rem;
+  font-size: 0.72rem;
   color: var(--beige);
   font-weight: 600;
 }
@@ -444,7 +450,6 @@ body {
   .img,
   .stats,
   .nombre,
-  .meta,
   .moves,
   .abilities {
     margin: 0;
@@ -463,14 +468,21 @@ body {
 
   .nombre {
     order: 2;
-    justify-content: center;
+    align-items: center;
+    text-align: center;
     padding: 0;
   }
 
+  .nombreMain {
+    justify-content: center;
+  }
+
+  .nombre h2 {
+    font-size: clamp(0.85rem, 4vw, 1.1rem);
+  }
+
   .meta {
-    order: 3;
     align-items: center;
-    text-align: center;
     padding: 0;
   }
 
@@ -480,10 +492,16 @@ body {
 
   .measures {
     justify-content: center;
+    font-size: 0.85rem;
+  }
+
+  .typeBadge {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.55rem;
   }
 
   .stats {
-    order: 4;
+    order: 3;
     font-size: 0.95rem;
   }
 
@@ -494,7 +512,7 @@ body {
   }
 
   .moves {
-    order: 5;
+    order: 4;
   }
 
   .moves .listas {
@@ -503,7 +521,7 @@ body {
   }
 
   .abilities {
-    order: 6;
+    order: 5;
   }
 
   .abilities ul {

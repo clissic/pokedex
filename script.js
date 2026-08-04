@@ -104,15 +104,17 @@ function renderPokemon(data) {
     </div>
     <div class="dataContainer">
       <div class="nombre">
-        <p>#${data.id}</p>
-        <h2>${nombre}</h2>
-      </div>
-      <div class="meta">
-        <div class="types" aria-label="Tipos">${renderTypes(types)}</div>
-        <p class="measures">
-          <span>Altura: ${formatHeight(data.height)}</span>
-          <span>Peso: ${formatWeight(data.weight)}</span>
-        </p>
+        <div class="nombreMain">
+          <p>#${data.id}</p>
+          <h2>${nombre}</h2>
+        </div>
+        <div class="meta">
+          <div class="types" aria-label="Tipos">${renderTypes(types)}</div>
+          <p class="measures">
+            <span>Altura: ${formatHeight(data.height)}</span>
+            <span>Peso: ${formatWeight(data.weight)}</span>
+          </p>
+        </div>
       </div>
       <div class="img">
         ${
