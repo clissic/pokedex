@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,16 +8,24 @@
   </head>
   <body>
     <form id="input">
-        <h1>POKEDEX</h1>
-        <div id="inputDiv">
-            <label for="inputName">Pokémon:</label>
-            <input type="text" name="inputName" id="inputName" />
-            <button id="buscar">BUSCAR</button>
-        </div>
-      </form>
+      <h1>POKEDEX</h1>
+      <div id="inputDiv">
+        <label for="inputName">Pokémon:</label>
+        <input
+          type="text"
+          name="inputName"
+          id="inputName"
+          placeholder="Nombre o número"
+          autocomplete="off"
+          aria-describedby="statusMessage"
+        />
+        <button type="submit" id="buscar">BUSCAR</button>
+      </div>
+      <p id="statusMessage" class="status" role="status" aria-live="polite"></p>
+    </form>
     <div id="pokedex">
       <!-- ESTO SE LLENA CON JS -->
     </div>
+    <script src="./script.js"></script>
   </body>
-  <script src="./script.js"></script>
 </html>
