@@ -47,14 +47,49 @@ function renderListItems(items, emptyText) {
   return items.map((item) => `<li>${capitalize(item)}</li>`).join("");
 }
 
+function formatHeight(decimeters) {
+  return `${(decimeters / 10).toFixed(1)} m`;
+}
+
+function formatWeight(hectograms) {
+  return `${(hectograms / 10).toFixed(1)} kg`;
+}
+
+function renderTypes(types) {
+  if (!types.length) {
+    return `<span class="emptyItem">Sin tipos</span>`;
+  }
+
+  return types
+    .map((entry) => {
+      const typeName = entry.type.name;
+      return `<span class="typeBadge typeBadge--${typeName}">${capitalize(
+        typeName
+      )}</span>`;
+    })
+    .join("");
+}
+
+function getArtwork(data) {
+  return (
+    data.sprites?.other?.["official-artwork"]?.front_default ||
+    data.sprites?.other?.home?.front_default ||
+    data.sprites?.front_default ||
+    ""
+  );
+}
+
+function getSprite(data) {
+  return data.sprites?.front_default || getArtwork(data);
+}
+
 function renderPokemon(data) {
   const nombre = data.name.toUpperCase();
-  const sprite =
-    data.sprites.front_default ||
-    data.sprites.other?.["official-artwork"]?.front_default ||
-    "";
+  const artwork = getArtwork(data);
+  const sprite = getSprite(data);
   const moves = (data.moves || []).slice(0, 6).map((entry) => entry.move.name);
   const abilities = (data.abilities || []).map((entry) => entry.ability.name);
+  const types = data.types || [];
   const mid = Math.ceil(moves.length / 2) || 0;
   const movesLeft = moves.slice(0, mid);
   const movesRight = moves.slice(mid);
@@ -70,33 +105,46 @@ function renderPokemon(data) {
     <div class="dataContainer">
       <div class="nombre">
         <p>#${data.id}</p>
-        <h1>${nombre}</h1>
+        <h2>${nombre}</h2>
+      </div>
+      <div class="meta">
+        <div class="types" aria-label="Tipos">${renderTypes(types)}</div>
+        <p class="measures">
+          <span>Altura: ${formatHeight(data.height)}</span>
+          <span>Peso: ${formatWeight(data.weight)}</span>
+        </p>
       </div>
       <div class="img">
         ${
-          sprite
-            ? `<img src="${sprite}" alt="${nombre}" />`
+          artwork
+            ? `<img src="${artwork}" alt="Artwork de ${nombre}" />`
             : `<p class="emptyItem">Sin imagen</p>`
         }
       </div>
       <div class="moves">
-        <h2>Moves:</h2>
+        <h3>Moves</h3>
         <div class="listas">
           <ul>${renderListItems(movesLeft, "Sin moves")}</ul>
-          ${movesRight.length ? `<ul>${renderListItems(movesRight, "")}</ul>` : ""}
+          ${
+            movesRight.length
+              ? `<ul>${renderListItems(movesRight, "")}</ul>`
+              : ""
+          }
         </div>
       </div>
       <div class="abilities">
-        <h2>Abilities:</h2>
+        <h3>Abilities</h3>
         <ul>${renderListItems(abilities, "Sin abilities")}</ul>
       </div>
       <div class="stats">
-        <h2>Stats:</h2>
+        <h3>Stats</h3>
         <ul>
           ${(data.stats || [])
             .map(
               (stat) =>
-                `<li>${capitalize(stat.stat.name)}: ${stat.base_stat}</li>`
+                `<li><span>${capitalize(stat.stat.name)}</span><strong>${
+                  stat.base_stat
+                }</strong></li>`
             )
             .join("") || `<li class="emptyItem">Sin stats</li>`}
         </ul>
